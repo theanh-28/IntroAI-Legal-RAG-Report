@@ -42,6 +42,7 @@ def verify(source,out,texbin):
     assert len(a)==len(b) and [p.get_text() for p in a]==[p.get_text() for p in b]
     text='\n'.join(p.get_text() for p in b)
     assert '??' not in text and '[?]' not in text and '\ufffd' not in text
+    for token in ('29224ae','71c4c06','06/12/2026'): assert token in text,token
     text_without_r01_provenance=text.replace('29224ae','').replace('71c4c06','').replace('06/12/2026','')
     assert not re.search(r'92c170a|922834e|checksum|working tree|checkout|03/12/2026|khảo sát repository',text_without_r01_provenance,re.I)
     gh=[(i+1,l['uri']) for i,p in enumerate(b) for l in p.get_links() if 'github.com' in l.get('uri','')]
@@ -53,8 +54,10 @@ def verify(source,out,texbin):
     bibstart=int(re.search(r'\{TÀI LIỆU THAM KHẢO\}\{(\d+)\}',toc)[1])
     introstart=int(re.search(r'\{MỞ ĐẦU\}\{(\d+)\}',toc)[1]);mainpages=bibstart-introstart
     assert mainpages>0,mainpages
-    assert b[1].get_text().strip().endswith('1')
-    assert b[2].get_text().strip().endswith('2')
+    for i,p in enumerate(b):
+        if i==0: continue
+        footer=' '.join(span['text'] for block in p.get_text('dict')['blocks'] for line in block.get('lines',[]) for span in line.get('spans',[]) if span['bbox'][1]>p.rect.height-60)
+        assert re.sub(r'\s+','',footer)==str(i),(i,footer)
     assert 'BÁO CÁO MÔN HỌC' in b[0].get_text()
     assert 'Hà Nội, 12/2026' in b[0].get_text()
     assert 'Thành viên thực hiện' in b[0].get_text()
@@ -74,7 +77,7 @@ def verify(source,out,texbin):
     shutil.copy2(out/'zip/main.pdf',source/'report.pdf')
     evidence=source/'evidence/build';evidence.mkdir(exist_ok=True)
     for f in ['main.log','main.blg']:shutil.copy2(out/'zip'/f,evidence/(f+'.txt'))
-    result={'total_pages':len(b),'main_content_pages':mainpages,'chapters':4,'numbered_figures':len(re.findall(r'\\label\{fig:',alltex)),'numbered_tables':len(re.findall(r'\\label\{tab:',alltex)),'github_presentations':gh,'zip_members':names,'zip_extraction_build':'passed','source_and_zip_pdf_text_identical':True,'overfull_boxes':0,'undefined_citations_refs':0,'missing_glyphs':0,'underfull_boxes':len(re.findall('Underfull',log)),'direct_overleaf_test':False,'pdf_sha256':hashlib.sha256((source/'report.pdf').read_bytes()).hexdigest()}
+    result={'total_pages':len(b),'main_content_pages':mainpages,'chapters':4,'page_numbering_continuous':True,'numbered_figures':len(re.findall(r'\\label\{fig:',alltex)),'numbered_tables':len(re.findall(r'\\label\{tab:',alltex)),'github_presentations':gh,'zip_members':names,'zip_extraction_build':'passed','source_and_zip_pdf_text_identical':True,'overfull_boxes':0,'undefined_citations_refs':0,'missing_glyphs':0,'underfull_boxes':len(re.findall('Underfull',log)),'direct_overleaf_test':False,'pdf_sha256':hashlib.sha256((source/'report.pdf').read_bytes()).hexdigest()}
     (evidence/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':

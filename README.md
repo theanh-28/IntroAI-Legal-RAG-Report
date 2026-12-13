@@ -62,7 +62,7 @@ python scripts/audit_final_numbers.py
 
 ## Phạm vi bằng chứng
 
-Thực nghiệm chính có 99 câu trong năm bộ, 54 câu có đáp án. So sánh BM25–Dense–Hybrid giữ cùng chỉ mục baseline, heuristic, parent và các bộ câu hỏi. Nhánh sinh đo Qwen2.5 14B qua Ollama, gồm guard và fallback. Ngày/commit/checksum và mã chấm được giữ trong `evidence/`; chúng không nằm trong nội dung PDF. B2 dựng lại không đồng nhất với artifact B2 gốc nên không đưa vào bảng định lượng chính.
+Thực nghiệm chính có 99 câu trong năm bộ, 54 câu có đáp án. So sánh BM25–Dense–Hybrid giữ cùng chỉ mục baseline, heuristic, parent và các bộ câu hỏi. Nhánh sinh đo Qwen2.5 14B qua Ollama, gồm guard và fallback. Chương 4 ghi ngày chạy và hai commit rút gọn của lần chạy gốc và lần chấm lại. Hồ sơ `evidence/` lưu định danh đầy đủ, checksum, đường dẫn artifact và mã chấm để đối chiếu; không chạy lại mô hình khi biên tập báo cáo. B2 dựng lại không đồng nhất với artifact B2 gốc nên không đưa vào bảng định lượng chính.
 
 Hit@10 của hệ thống là hit rate nhị phân (trường dữ liệu legacy là `recall@10`); citation recall tính tỷ lệ Điều vàng được trích; các điểm là macro theo câu có đáp án. Joint strict là proxy nhiều điều kiện, chưa thay thế đánh giá ngữ nghĩa pháp lý. Tiêu chí hành vi clarify hiện chấp nhận từ chối, chưa chứng minh hỏi lại hữu ích. Các giới hạn này được phân tích trong Chương 4.
 
