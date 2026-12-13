@@ -12,9 +12,10 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top
 colors=['#173b5e','#79848c','#bd6a2e']
 parser=argparse.ArgumentParser()
 parser.add_argument('--generation-only',action='store_true',help='Preserve existing retrieval/behavior figures.')
+parser.add_argument('--retrieval-only',action='store_true',help='Regenerate only the retrieval comparison figure.')
 args=parser.parse_args()
 def save(fig,name):
-    if not args.generation_only or name=='generation-comparison.pdf':
+    if (not args.generation_only and not args.retrieval_only) or (args.generation_only and name=='generation-comparison.pdf') or (args.retrieval_only and name=='retrieval-comparison.pdf'):
         fig.savefig(ROOT/'figures'/name,bbox_inches='tight')
     plt.close(fig)
 
@@ -23,7 +24,7 @@ for j,v in enumerate(['bm25','dense','hybrid']):
     r=d[v]['questions']; vals=[r['retrieval']['recall@10'],r['retrieval']['mrr@10'],r['retrieval']['hit@1']]
     b=ax.bar(x+(j-1)*w,vals,w,label=['BM25','Dense','Hybrid'][j],color=colors[j],hatch=['','//','..'][j])
     ax.bar_label(b,fmt='%.3f',padding=3,fontsize=8)
-ax.set_xticks(x,['Recall@10 (hit rate)','MRR@10','Hit@1']); ax.set_ylim(0,1.12); ax.set_yticks(np.arange(0,1.1,.2)); ax.set_ylabel('Điểm (0–1)'); ax.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,1.03),frameon=False); ax.text(.01,-.23,'25 câu có đáp án; cùng chỉ mục và heuristic; xếp hạng theo Điều.',transform=ax.transAxes,fontsize=8)
+ax.set_xticks(x,['Hit@10','MRR@10','Hit@1']); ax.set_ylim(0,1.12); ax.set_yticks(np.arange(0,1.1,.2)); ax.set_ylabel('Điểm (0–1)'); ax.legend(ncol=3,loc='lower center',bbox_to_anchor=(.5,1.03),frameon=False); ax.text(.01,-.23,'25 câu có đáp án; cùng chỉ mục và heuristic; xếp hạng theo Điều.',transform=ax.transAxes,fontsize=8)
 save(fig,'retrieval-comparison.pdf')
 
 fig,axs=plt.subplots(1,2,figsize=(7,3.0),gridspec_kw={'width_ratios':[1.1,1]})

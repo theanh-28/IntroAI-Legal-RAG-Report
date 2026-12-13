@@ -1,7 +1,7 @@
 \chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}\label{chap:evaluation}
 \section{Mục tiêu và thiết lập thực nghiệm}
 
-Thực nghiệm trả lời ba câu hỏi. Thứ nhất, kết hợp BM25 và dense có cải thiện thứ hạng căn cứ so với từng nhánh trong cùng pipeline hay không? Thứ hai, thay trích xuất bằng một nhánh LLM có guard và fallback làm thay đổi chất lượng, hành vi và độ trễ như thế nào? Thứ ba, kết quả trên các câu cơ sở có còn giữ được khi câu hỏi đổi cách diễn đạt, đòi văn bản ngoài corpus hoặc thiếu ngữ cảnh? Ba câu hỏi dẫn đến việc đánh giá riêng truy hồi, câu trả lời và xử lý thiếu căn cứ.
+Chương này trả lời ba câu hỏi nghiên cứu. RQ1: trên cùng corpus và các bước hậu xử lý, việc kết hợp BM25 và truy hồi vector có cải thiện khả năng tìm đúng căn cứ và vị trí căn cứ hay không? RQ2: với danh sách truy hồi giống nhau, cấu hình LLM có kiểm tra phát biểu và fallback thay đổi điểm trả lời, hành vi và độ trễ so với trích xuất như thế nào? RQ3: khi câu hỏi diễn đạt khó, nằm ngoài phạm vi hoặc thiếu dữ kiện, pipeline có tìm được căn cứ đầy đủ và hạn chế khẳng định thiếu căn cứ hay không? Các câu hỏi nghiên cứu được dùng để tổ chức phân tích kết quả nội bộ, không phải tiêu chí ngưỡng đặt sau khi quan sát kết quả.
 
 Các cấu hình chính dùng chung corpus bảy văn bản, chỉ mục baseline 3.281 chunk và embedding MiniLM 384 chiều. Không huấn luyện lại mô hình trong phép so sánh. BM25, Dense và Hybrid thay đổi nhánh lấy ứng viên; heuristic, xếp hạng theo Điều và mở rộng parent được giữ. Một cấu hình phụ tắt xếp hạng mức Điều nhưng vẫn giữ mở rộng parent để khảo sát vai trò thứ tự nhóm căn cứ. Đây không phải so sánh một hệ BM25 thuần với một hệ dense thuần hoàn toàn không dùng đặc trưng khác: heuristic và bộ chọn câu vẫn là những thành phần chung.
 
@@ -21,11 +21,11 @@ Giới hạn nhánh LLM & Timeout 120 s; ngân sách 150 s; một retry, backoff
 Đo độ trễ & 3 câu warmup mỗi bộ; một lượt tuần tự; không gồm tải model ban đầu\\
 \bottomrule\end{tabularx}\end{table}
 
-Bảng~\ref{tab:config} mô tả cấu hình có hiệu lực, đặc biệt phân biệt evaluator với giao diện. $k=10$ được truyền trực tiếp vào lời gọi trả lời để lấy danh sách đánh giá, không suy từ \code{top_k_final=6}. Nhánh sinh extractive và LLM giữ nguyên truy hồi. Danh sách căn cứ của hai chế độ đã được đối chiếu từng câu và trùng nhau trên cả năm bộ; vì vậy, chênh lệch đầu ra trong phép so sánh này xảy ra sau bước truy hồi.
+Bảng~\ref{tab:config} mô tả cấu hình có hiệu lực, đặc biệt phân biệt evaluator với giao diện. $k=10$ được truyền trực tiếp vào lời gọi trả lời để lấy danh sách đánh giá, không suy từ \code{top_k_final=6}. Nhánh sinh extractive và LLM giữ nguyên truy hồi. Danh sách kết quả truy hồi của hai chế độ được đối chiếu từng câu và trùng nhau trên cả năm bộ. Điều này không đồng nghĩa danh sách citation của câu trả lời cuối giống nhau; citation phụ thuộc bước chọn câu, sinh và hậu xử lý. Phép so sánh vì vậy đánh giá sự thay đổi của đường tạo câu trả lời trong cùng điều kiện truy hồi, không phải phép so sánh hai mô hình độc lập không có fallback.
 
 Độ trễ tổng được đo quanh hàm hỏi đáp bằng đồng hồ hiệu năng sau warmup. Phần truy hồi có phép đo riêng; phần còn lại được xem là thời gian tạo/hậu xử lý câu trả lời. Không gồm thời gian tải mô hình ban đầu, HTTP từ trình duyệt hoặc lợi ích cache API. Mỗi cấu hình chỉ có một lượt chạy, đo tuần tự trong cùng tiến trình với model đã nạp; không đảo ngẫu nhiên thứ tự cấu hình hoặc đo lặp để kiểm định khác biệt nhỏ.
 
-Kết quả được dùng theo đầu ra đã lưu với quy tắc chấm hành vi đọc từ chính câu trả lời. Việc tính lại chỉ số từ các đầu ra đó không sinh thêm câu trả lời và không làm thay đổi thời gian đo. Các số trong chương được lấy từ một bộ nhất quán; không ghép điểm chất lượng của một chỉ mục với thời gian của chỉ mục khác. Cấu hình ứng viên chia token không nằm trong các bảng so sánh chính để giữ trọng tâm ở truy hồi và sinh câu trả lời.
+Các bảng sử dụng đầu ra của lần chạy ngày 06/12/2026, commit hệ thống 29224ae, và lần chấm lại tại 71c4c06. Lần chấm lại đọc hành vi từ nội dung đầu ra, không tạo câu trả lời mới, không làm thay đổi độ trễ. Chỉ mục baseline giữ nguyên trong so sánh BM25--Dense--Hybrid và extractive--LLM. Kết quả ứng viên chia token dựng lại được phân biệt khỏi baseline và khỏi artifact B2 gốc; việc sử dụng kết quả lưu sẵn không đồng nghĩa một thí nghiệm mới. Các đường dẫn, định danh và mẫu số được ghi trong hồ sơ bằng chứng của báo cáo.
 
 \section{Bộ câu hỏi và thước đo}
 
@@ -43,23 +43,30 @@ Minh họa (demo\_questions) & 14 & 11 & 2 & 1\\\midrule
 Tổng & 99 & 54 & 34 & 11\\\bottomrule\end{tabularx}
 \end{table}
 
-Truy hồi, citation và joint được tính trên các câu có đáp án: mẫu số lần lượt là 25, 18 và 11 ở ba bộ tương ứng. Độ trễ tính trên toàn bộ câu của từng bộ. Hành vi dùng mẫu số riêng theo nhãn kỳ vọng, không gộp câu mơ hồ vào tỷ lệ từ chối. Các bộ đều do nhóm xây dựng; bộ cơ sở đã dùng chọn cấu hình và tinh chỉnh. Chưa có tập test độc lập đủ căn cứ để coi đây là đánh giá khả năng tổng quát ngoài dữ liệu phát triển.
+Tập đánh giá gồm 99 câu do nhóm tự xây dựng: 54 có đáp án, 34 cần từ chối và 11 cần làm rõ. Bộ cơ sở gồm 30 câu (25 có đáp án) đã tham gia tinh chỉnh, nên gọi là tập phát triển (dev); không xem các điểm trên tập này là ước lượng chất lượng trên dữ liệu độc lập. Bộ diễn đạt khó gồm 18 câu có đáp án. Bộ minh họa gồm 14 câu, trong đó 11 có đáp án, hai cần từ chối và một cần làm rõ. Hai bộ ngoài miền khó và mơ hồ lần lượt có 27 và 10 câu, không có nhãn answer. Mẫu số cho metric truy hồi, citation và joint lần lượt là 25, 18, 11 ở ba bộ có đáp án; độ trễ tính trên toàn bộ câu của từng bộ. Hành vi được báo theo nhóm nhãn kỳ vọng. Không gộp tất cả câu thành một tỷ lệ đúng chung. Các bộ bổ sung chưa có quy trình tạo nhãn độc lập với phát triển; chúng dùng để chẩn đoán lỗi, không chứng minh khả năng tổng quát.
 
-Nhãn căn cứ dùng cặp $(\text{văn bản},\text{Điều})$. Danh sách truy hồi được khử trùng theo cặp này và giữ thứ tự xuất hiện. Gọi $G_q$ là tập Điều vàng, $L_q^{(k)}$ là danh sách tối đa $k$ Điều phân biệt trong đầu ra. Metric mang tên Recall@k trong hệ thống là hit rate nhị phân:
+Gọi $G_q$ là tập căn cứ vàng ở cấp (văn bản, Điều), $L_q^{(k)}$ là danh sách kết quả sau khi giới hạn $k$ đầu ra của pipeline và khử trùng theo cặp này, giữ thứ tự xuất hiện đầu tiên. Do đó $|L_q^{(k)}|$ có thể nhỏ hơn $k$. Với $|G_q|>0$:
 \begin{equation}
-H_k(q)=\mathbf1\!\left[\operatorname{set}(L_q^{(k)})\cap G_q\ne\varnothing\right],\qquad
+H_k(q)=\mathbf{1}\!\left[\operatorname{set}(L_q^{(k)})\cap G_q\ne\varnothing\right],\qquad
 R_k^{\mathrm{full}}(q)=\frac{|\operatorname{set}(L_q^{(k)})\cap G_q|}{|G_q|}.
 \label{eq:recall}
 \end{equation}
-Biểu thức thứ hai là full recall: tỷ lệ căn cứ vàng tìm được. Hai tên phải được phân biệt khi câu có nhiều Điều. Danh sách ban đầu đã bị giới hạn bởi top-$k$ đầu ra trước khi metric khử trùng; vì thế không được hiểu là luôn có đủ mười Điều phân biệt lấy từ toàn bộ chỉ mục.
+$H_k$ là Hit@$k$: có ít nhất một căn cứ vàng. $R_k^{\mathrm{full}}$ là tỷ lệ căn cứ vàng tìm được (Full Recall@$k$ theo tên trong hệ thống), không phải chỉ báo nhị phân rằng đã tìm đủ mọi căn cứ. Báo cáo dùng Hit@10 cho trường dữ liệu legacy \code{recall@10} và Full Recall@10 cho \code{full_recall@10}. Chẳng hạn, nếu $G_q=\{A,B\}$ và chỉ tìm được $A$, Hit bằng một nhưng Full Recall bằng $0{,}5$. Hai đại lượng được lấy trung bình theo các câu có đáp án; không áp dụng với $G_q=\varnothing$.
 
-MRR@k lấy nghịch đảo thứ hạng Điều đúng đầu tiên rồi trung bình theo câu có đáp án; không có Điều đúng thì đóng góp bằng không. Hit@1 kiểm tra Điều đứng đầu thuộc tập vàng. Nếu $r_q$ là vị trí Điều đúng đầu tiên và $Q_a$ là tập câu có đáp án:
+Đặt $Q_a$ là tập câu có đáp án. Nếu $r_q$ là vị trí Điều vàng đầu tiên:
 \begin{equation}
-\operatorname{MRR}@k=\frac1{|Q_a|}\sum_{q\in Q_a}
-\frac{\mathbf1[r_q\leq k]}{r_q},
+\begin{aligned}
+\operatorname{RR}_k(q)&=
+\begin{cases}
+1/r_q,&\text{nếu tìm được Điều vàng ở vị trí }r_q\leq k,\\
+0,&\text{nếu không tìm được Điều vàng,}
+\end{cases}
+\\
+\operatorname{MRR}@k&=\frac{1}{|Q_a|}\sum_{q\in Q_a}\operatorname{RR}_k(q),
+\end{aligned}
 \label{eq:mrr}
 \end{equation}
-với hạng của câu không tìm được quy ước đóng góp bằng không. nDCG sử dụng gain nhị phân cho Điều đúng và chiết khấu $1/\log_2(i+1)$, chuẩn hóa theo thứ hạng lý tưởng. Những metric này phản ánh vị trí căn cứ, chưa chấm tính đầy đủ của từng Khoản trong câu trả lời~\cite{manning2008ir}.
+Hit@1 là tỷ lệ câu có căn cứ vàng ở vị trí đầu tiên. nDCG@k dùng gain nhị phân theo căn cứ vàng, DCG là tổng gain chia logarit cơ số 2 của vị trí cộng một; IDCG là DCG của thứ tự lý tưởng với tối đa k căn cứ vàng. Khi IDCG bằng không chỉ số không áp dụng cho câu không có nhãn answer. Các metric truy hồi không chấm đúng chủ thể, ngoại lệ hoặc câu trả lời cuối.
 
 Citation precision, recall và F1 được tính trên tập citation đã khử trùng theo văn bản--Điều. Citation thiếu số Điều vẫn nằm trong mẫu số precision và được tính sai. Với $C_q$ là tập citation, các biểu thức là:
 \begin{equation}
@@ -70,14 +77,20 @@ F_C(q)=\frac{2P_C(q)R_C(q)}{P_C(q)+R_C(q)}.
 \end{equation}
 Danh sách rỗng hoặc mẫu số không áp dụng được nhận điểm không trong chấm câu có đáp án. Từng metric được tính theo câu rồi lấy trung bình macro. Do vậy, F1 trung bình không nhất thiết bằng F1 tính lại từ precision và recall trung bình. Một citation đúng trong câu cần hai Điều chỉ đạt recall 0,5, khác với quy tắc chỉ cần một nguồn đúng.
 
-\code{contains_all} kiểm tra câu trả lời chứa mọi cụm thông tin vàng sau bỏ dấu và chuẩn hóa khoảng trắng. Tiêu chí kết hợp nghiêm ngặt (joint strict) đòi full recall đạt một, citation recall đủ theo số Điều vàng và contains\_all đạt một. Với một Điều vàng, ngưỡng citation recall là 0,5; với nhiều Điều là một. Khi đầu ra cuối dùng LLM, joint strict còn yêu cầu claim support ít nhất 0,70. Đầu ra fallback extractive không bị chấm theo claim support của câu LLM đã loại. Đây vẫn là phép phối hợp proxy, không phải chấm ngữ nghĩa pháp lý đầy đủ; nó cũng không buộc mọi citation đều đúng nếu vẫn trích đủ căn cứ vàng.
+Chỉ số này đo sự khớp định danh văn bản--Điều, không kiểm chứng từng phát biểu được đoạn trích hỗ trợ. Câu trích đúng Điều nhưng chọn sai Khoản vẫn có thể đạt điểm citation cao.
 
-Chấm hành vi đọc chế độ và nội dung thực trả: rỗng hoặc nhận diện từ chối là refuse, chế độ clarify là hỏi lại, còn lại là answer. Với nhãn answer, đạt tiêu chí phải thực sự trả lời và chứa đủ cụm vàng. Với nhãn refuse hoặc clarify, quy tắc hiện chấp nhận cả từ chối lẫn hỏi lại, miễn không khẳng định câu trả lời. Vì thế tỷ lệ ``clarify đạt'' trong báo cáo chỉ là tỷ lệ không khẳng định trên câu mơ hồ; không chứng minh hệ thống tạo câu hỏi làm rõ thích hợp.
+Bộ chấm hiện tại chuyển chữ thường, bỏ dấu và chuẩn hóa khoảng trắng rồi kiểm tra chuỗi con. \code{contains_all} bằng một nếu mọi cụm vàng xuất hiện; không kiểm tra vị trí hoặc phạm vi phủ định. Ví dụ giả định, cụm ``12 ngày'' có thể khớp trong ``112 ngày'' hoặc ``không được nghỉ 12 ngày''; ``06 tháng'' có thể không khớp ``6 tháng''. Đây là phản ví dụ của phép so chuỗi, không phải đầu ra đo mới. Nhãn một cụm cũng không bảo đảm đủ nội dung đối với câu liệt kê hoặc câu có điều kiện.
+
+\code{joint_strict} lịch sử kết hợp Full Recall bằng một, citation recall đạt ngưỡng theo số căn cứ vàng (0,5 nếu một Điều vàng, 1 nếu nhiều Điều vàng) và \code{contains_all} bằng một. Với một Điều vàng đã khử trùng, citation recall chỉ nhận 0 hoặc 1; ngưỡng 0,5 thực chất yêu cầu có Điều đó. Nếu mode cuối là LLM, bộ chấm còn yêu cầu claim support tối thiểu 0,70; fallback extractive không chịu điều kiện này. Joint không yêu cầu citation precision bằng một và không kiểm chứng từng điều kiện pháp lý. Hai mode vì thế không được chấm bởi một rubric ngữ nghĩa đồng nhất. Giữ số lịch sử để đối chiếu nhưng gọi đây là joint proxy (tên trường \code{joint_strict}), không phải độ chính xác pháp lý.
+
+Với hành vi kỳ vọng answer, bộ chấm cũ yêu cầu có câu trả lời và đủ cụm vàng; citation sai vẫn có thể đạt. Chẳng hạn r08 hỏi thời hạn góp vốn của công ty TNHH một thành viên và công ty cổ phần; cấu hình Hybrid--extractive lưu đầu ra Điều 47 (đối tượng TNHH hai thành viên), trong khi nhãn là Điều 75 và Điều 113. Cụm ``90 ngày'' xuất hiện nên \code{behavior_correct} bằng một mặc dù citation F1 bằng không. Với nhãn refuse hoặc clarify, bộ chấm hiện chấp nhận cả từ chối và hỏi lại; câu rỗng có thể được nhận diện như từ chối. Vì vậy, các tỷ lệ ở nhóm này được gọi là tỷ lệ không khẳng định theo quy tắc cũ, không phải tỷ lệ từ chối đúng lý do hay hỏi lại hữu ích. Timeout, lỗi kỹ thuật và phản hồi rỗng cần được tách thành trạng thái riêng trong đánh giá tiếp theo.
+
+Một rubric cải tiến cần tách hành động kỳ vọng, chủ thể, hành vi, giá trị và đơn vị, điều kiện, ngoại lệ, phiên bản văn bản và căn cứ cho từng mệnh đề; phân biệt căn cứ phải có đồng thời với các lựa chọn thay thế. Chấm nội dung, mức đầy đủ, đúng nguồn và xử lý phạm vi bằng cùng quy tắc cho mọi mode. Cần hai người chấm độc lập các đầu ra đã lưu và giải quyết bất đồng; công việc này chưa thực hiện trong kết quả hiện tại. Do vậy, không đổi điểm lịch sử hoặc coi nhãn đã được xác minh pháp lý hoàn toàn.
 
 \section{Kết quả truy hồi và so sánh BM25--Dense--Hybrid}
 
 \begin{table}[htbp]\centering\small
-\caption{So sánh truy hồi trên cùng baseline; R@10 là hit rate nhị phân}\label{tab:retrieval}
+\caption{So sánh truy hồi trên cùng baseline; Hit@10 là hit rate nhị phân}\label{tab:retrieval}
 \input{tables/retrieval}
 \end{table}
 
@@ -86,11 +99,11 @@ Bảng~\ref{tab:retrieval} cho thấy trên 25 câu cơ sở có đáp án, ba c
 \begin{figure}[htbp]\centering\includegraphics[width=.98\textwidth]{figures/retrieval-comparison.pdf}
 \caption{Kết quả truy hồi trên 25 câu cơ sở có đáp án; mọi cấu hình giữ heuristic, xếp hạng Điều và parent.}\label{fig:retrieval}\end{figure}
 
-Không thể diễn giải Recall@10 bằng một thành độ chính xác hệ thống 100\%. Chẳng hạn, một Điều đúng có thể xuất hiện thứ ba trong danh sách phân biệt nhưng không được chọn làm ngữ cảnh trả lời. Ngay cả top-1 đúng, câu trả lời vẫn có thể thiếu con số hoặc một Điều vàng khác. Vì vậy, metric truy hồi được đặt cạnh các kết quả citation và joint ở mục tiếp theo.
+Không thể diễn giải Hit@10 bằng một thành độ chính xác hệ thống 100\%. Chẳng hạn, một Điều đúng có thể xuất hiện thứ ba trong danh sách phân biệt nhưng không được chọn làm ngữ cảnh trả lời. Ngay cả top-1 đúng, câu trả lời vẫn có thể thiếu con số hoặc một Điều vàng khác. Vì vậy, metric truy hồi được đặt cạnh các kết quả citation và joint ở mục tiếp theo.
 
-Trên 18 câu diễn đạt khó, Hybrid có Recall@10 0,944, MRR 0,880 và Hit@1 0,833. BM25 vẫn đạt Recall@10 0,944 nhưng thứ hạng đầu thấp hơn; Dense giảm xuống Recall@10 0,556 và Hit@1 0,333. Trong điều kiện corpus này, dense đơn lẻ chưa thay thế được tín hiệu thuật ngữ. Tuy nhiên, cấu hình Dense vẫn chịu heuristic chung và các bước phân tích câu hỏi, nên đây là kết quả của việc đổi nhánh truy hồi trong pipeline, không phải đánh giá encoder độc lập.
+Trên 18 câu diễn đạt khó, Hybrid có Hit@10 0,944, MRR 0,880 và Hit@1 0,833. BM25 vẫn đạt Hit@10 0,944 nhưng thứ hạng đầu thấp hơn; Dense giảm xuống Hit@10 0,556 và Hit@1 0,333. Trong điều kiện corpus này, dense đơn lẻ chưa thay thế được tín hiệu thuật ngữ. Tuy nhiên, cấu hình Dense vẫn chịu heuristic chung và các bước phân tích câu hỏi, nên đây là kết quả của việc đổi nhánh truy hồi trong pipeline, không phải đánh giá encoder độc lập.
 
-Tắt mức Điều ở Hybrid làm Hit@1 cơ sở giảm từ 0,960 xuống 0,920. Trên bộ khó, Recall@10 lại tăng từ 0,944 lên một nhưng Hit@1 giảm từ 0,833 xuống 0,778. Hai hiện tượng không mâu thuẫn: một cấu hình có thể lấy được nhiều căn cứ hơn ở cuối danh sách nhưng đặt căn cứ đầu kém hơn. Kết quả cho thấy cần chọn metric theo mục tiêu: trả lời cần nguồn đúng sớm và đủ, không chỉ đạt một chỉ báo top-10.
+Tắt mức Điều ở Hybrid làm Hit@1 cơ sở giảm từ 0,960 xuống 0,920. Trên bộ khó, Hit@10 lại tăng từ 0,944 lên một nhưng Hit@1 giảm từ 0,833 xuống 0,778. Hai hiện tượng không mâu thuẫn: một cấu hình có thể lấy được nhiều căn cứ hơn ở cuối danh sách nhưng đặt căn cứ đầu kém hơn. Kết quả cho thấy cần chọn metric theo mục tiêu: trả lời cần nguồn đúng sớm và đủ, không chỉ đạt một chỉ báo top-10.
 
 Những chênh lệch này hỗ trợ lựa chọn Hybrid cho đường chính, nhưng chưa chứng minh vượt trội thống kê. Câu hỏi ít, không có nhiều lượt chạy hoặc tập giữ lại độc lập. Các trọng số heuristic và mở rộng từ được phát triển cùng hệ thống nên có thể phù hợp với bộ cơ sở hơn câu mới. Nhóm xem phép so sánh là bằng chứng trong phạm vi đồ án và dùng bộ khó để xác định phần cần cải thiện.
 

@@ -9,7 +9,7 @@ rows=[]
 for s,label in [('questions','Cơ sở (25)'),('robustness','Diễn đạt khó (18)')]:
     for v,n in [('bm25','BM25'),('dense','Dense'),('hybrid','Hybrid'),('hybrid_no_article','Hybrid bỏ mức Điều')]:
         a=display[v][s]; rows.append([label,n,f(a['recall@10']),f(a['mrr@10']),f(a['hit@1'])])
-table('retrieval.tex','Ylrrr','Bộ (có đáp án) & Cấu hình & R@10 & MRR@10 & Hit@1',rows)
+table('retrieval.tex','Ylrrr','Bộ (có đáp án) & Cấu hình & Hit@10 & MRR@10 & Hit@1',rows)
 rows=[]
 for s,label in [('questions','Cơ sở'),('robustness','Diễn đạt khó'),('demo_questions','Minh họa')]:
     for v,n in [('hybrid','Trích xuất'),('llm','LLM + fallback')]:

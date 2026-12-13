@@ -15,7 +15,7 @@ XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](sli
 
 ## Nội dung
 
-Báo cáo gồm 4 chương, **32 trang nội dung chính / 36 trang tổng cộng**. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
+Báo cáo gồm 4 chương, **33 trang nội dung chính / 37 trang tổng cộng**. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
@@ -64,7 +64,7 @@ python scripts/audit_final_numbers.py
 
 Thực nghiệm chính có 99 câu trong năm bộ, 54 câu có đáp án. So sánh BM25–Dense–Hybrid giữ cùng chỉ mục baseline, heuristic, parent và các bộ câu hỏi. Nhánh sinh đo Qwen2.5 14B qua Ollama, gồm guard và fallback. Ngày/commit/checksum và mã chấm được giữ trong `evidence/`; chúng không nằm trong nội dung PDF. B2 dựng lại không đồng nhất với artifact B2 gốc nên không đưa vào bảng định lượng chính.
 
-Recall@10 của hệ thống là hit rate nhị phân; citation recall tính tỷ lệ Điều vàng được trích; các điểm là macro theo câu có đáp án. Joint strict là proxy nhiều điều kiện, chưa thay thế đánh giá ngữ nghĩa pháp lý. Tiêu chí hành vi clarify hiện chấp nhận từ chối, chưa chứng minh hỏi lại hữu ích. Các giới hạn này được phân tích trong Chương 4.
+Hit@10 của hệ thống là hit rate nhị phân (trường dữ liệu legacy là `recall@10`); citation recall tính tỷ lệ Điều vàng được trích; các điểm là macro theo câu có đáp án. Joint strict là proxy nhiều điều kiện, chưa thay thế đánh giá ngữ nghĩa pháp lý. Tiêu chí hành vi clarify hiện chấp nhận từ chối, chưa chứng minh hỏi lại hữu ích. Các giới hạn này được phân tích trong Chương 4.
 
 Hình 3.1 chụp câu q05 từ ứng dụng thật trong bản sao chạy riêng: BM25, extractive, offline, top-k=6; không là phép đo Hybrid/Qwen chính. Hai vùng câu hỏi và kết quả được ghép từ cùng trạng thái trình duyệt, bỏ vùng gợi ý. `evidence/ui-q05/` lưu phản hồi và cấu hình; `scripts/capture_ui.py` tái tạo ảnh với Playwright và trình duyệt Chromium. Không cần các công cụ này để biên dịch LaTeX.
 

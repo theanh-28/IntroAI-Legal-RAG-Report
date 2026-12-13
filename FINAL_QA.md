@@ -4,7 +4,7 @@
   font toàn báo cáo. Dòng 2 là “VĂN BẢN PHÁP LUẬT VIỆT NAM BẰNG RAG”.
 - Bỏ dòng “Nguồn: …” dưới các Bảng 2.2, 4.3, 4.4, 4.5; số liệu, caption,
   nội dung phân tích và nguồn truy nguyên ngoài PDF giữ nguyên.
-- PDF vẫn 36 trang, 32 trang nội dung chính, đúng bốn chương. Chỉ các trang
+- PDF hiện có 37 trang, 33 trang nội dung chính, đúng bốn chương. Chỉ các trang
   PDF 1, 13, 27, 28, 29 thay đổi; 31 trang còn lại có render giống bản trước.
 - Đã render toàn bộ; xem riêng năm trang thay đổi, không có chữ tràn/cắt,
   bảng bị tách hoặc lỗi căn giữa. Vị trí Hình 4.3 và các float khác không đổi.
@@ -32,12 +32,12 @@ biên soạn báo cáo và slide. Không thay đổi thông tin định danh, th
 viên hoặc nội dung học thuật.
 
 Đã biên dịch nguồn và ZIP giải nén bằng XeLaTeX/BibTeX, rà trực quan bìa và
-trang thông tin; giữ 36 trang tổng, 32 trang nội dung. Từ trang PDF 3 đến hết
+trang thông tin; giữ 37 trang tổng, 33 trang nội dung. Từ trang PDF 3 đến hết
 giữ nguyên văn bản và render so với bản trước cập nhật thành viên. Không
 phát sinh overfull, thiếu dấu tiếng Việt hoặc tham chiếu không xác định.
 
 **Kết quả:** đã sửa ba lỗi float được xác nhận, biên dịch và rà toàn bộ PDF.
-Bản bàn giao giữ **36 trang PDF, 32 trang nội dung chính**, đúng bốn chương.
+Bản bàn giao giữ **37 trang PDF, 33 trang nội dung chính**, đúng bốn chương.
 Không viết lại nội dung hoặc thay số liệu thực nghiệm trong lượt này.
 
 ## Lỗi phát hiện và cách sửa
@@ -114,7 +114,7 @@ các kết quả cơ sở/joint đã có; không có mâu thuẫn cần sửa. B
 - Nguồn và ZIP giải nén được biên dịch ở hai thư mục riêng. Toàn văn và ảnh
   render từng trang của hai PDF trùng nhau. ZIP có 23 đầu vào cần biên dịch,
   `main.tex` ở gốc; không chứa PDF kết quả, corpus, trọng số hoặc log thô.
-- Đã render **toàn bộ 36 trang** bằng Poppler `pdftoppm`, 95 dpi và xem từng
+- Đã render **toàn bộ 37 trang** bằng Poppler `pdftoppm`, 120 dpi và xem từng
   trang, đặc biệt PDF 9–10, 14–15, 22 và 30–31. Không chỉ dựa vào mã thoát
   thành công của compiler.
 - Không lỗi LaTeX/BibTeX, overfull, missing glyph hoặc citation/reference chưa
@@ -127,7 +127,7 @@ các kết quả cơ sở/joint đã có; không có mâu thuẫn cần sửa. B
 
 ## Tiêu chí đã chốt và giới hạn xác minh
 
-- Nội dung chính từ Mở đầu (số in 3) đến hết Kết luận (số in 34): **32 trang**;
+- Nội dung chính từ Mở đầu (số in 3) đến hết Kết luận (số in 35): **33 trang**;
   không tính bìa, Thông tin dự án, mục lục và tài liệu tham khảo.
 - Đúng bốn chương đánh số, không có tiểu mục đơn lẻ; Mở đầu/Kết luận không
   đánh số chương. Sáu hình và 12 bảng được giữ.
