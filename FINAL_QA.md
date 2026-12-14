@@ -1,3 +1,15 @@
+# Kiểm tra hiện hành — R05
+
+- Base local và main repo đích cùng là `8ca614180db2aaf3d379c8967cc828550c643364`; tracked working tree sạch trước sửa. `git apply --check`, áp dụng nguyên văn `LEGAL_RAG_REVISION/R05_SOURCE.patch` và `git apply --reverse --check` đều exit 0. Source LaTeX và tài liệu reviewer không được sửa ngoài patch.
+- `python scripts/audit_final_numbers.py` exit 0: 25 baseline, 3 candidate, 8 bảng, CI, OOD split, ca lỗi và tỷ lệ độ trễ. Không sửa script hoặc dữ liệu số liệu.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; nguồn và ZIP đều biên dịch XeLaTeX/BibTeX exit 0 với TeX Gyre Termes/Heros và Latin Modern Mono đã nhúng. PDF 48 trang, 43 trang nội dung chính, 4 chương, 8 hình, 19 bảng. Text PDF nguồn/ZIP giống nhau. Có 2 underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch.
+- `pdfinfo`, `pdffonts` và `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` đều exit 0. Đã xem contact sheet 48 trang và xem riêng trang PDF 3–11, 48: tóm tắt, mục lục, mở đầu, công thức Chương 1, bảng nghiên cứu liên quan và tài liệu tham khảo. Không thấy chữ, công thức hoặc bảng bị cắt.
+- PDF có 35 bookmark đến đúng trang; 82 hyperlink gồm 71 liên kết nội bộ có đích trang hợp lệ và 11 liên kết HTTPS. Số trang in từ trang vật lý 2 đến 48 liên tục, tương ứng 1–47.
+- PDF SHA256 `93830aba5508c9e41837d22eff41430323a0ebce688c9e40a748754c6c6f5fd9`; ZIP SHA256 `76e9ddf9eeed7d6be6492de207e6ce250e996a60be305ab612a6fd624324c0ae`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu; không chạy R06.
+
+## Hồ sơ QA R04 và trước đó (lịch sử, giữ nguyên)
+
 # Kiểm tra hiện hành — R04
 
 - Base local và main repo đích cùng là `e2e4e4935443256b3941b803ca6d6b1e53512e37`; tracked working tree sạch trước sửa. `git apply --check`, áp dụng nguyên văn `LEGAL_RAG_REVISION/R04_SOURCE.patch` và `git apply --reverse --check` đều exit 0. Sau cập nhật trạng thái tracker, reverse check riêng hai file reviewer `chapters/chapter3.tex` và `evidence/implementation-review.md` vẫn exit 0.

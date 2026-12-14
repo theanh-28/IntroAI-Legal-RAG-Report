@@ -82,7 +82,7 @@ S(A)={}&\max_{i\in A}s_i+0{,}10\sum_{i\in\mathrm{Top3}(A)}s_i\\
 &+0{,}15c_A+0{,}10h_A.
 \end{aligned}
 \end{equation}
-Ở đây $s_i$ là điểm chunk, $c_A$ là tỷ lệ từ nội dung của cụm mở rộng truy vấn được phủ trong tiêu đề Điều (bằng không nếu không có từ mở rộng), $h_A$ bằng một nếu cụm mở rộng đầu tiên có tiền tố ``điều kiện  khớp tiêu đề sau bỏ dấu, ngược lại bằng không. Top3 dùng tối đa ba chunk hiện có. Chunk không có số Điều được giữ độc lập, không hưởng thưởng nhóm.
+Ở đây $s_i$ là điểm chunk, $c_A$ là tỷ lệ từ nội dung của cụm mở rộng truy vấn được phủ trong tiêu đề Điều (bằng không nếu không có từ mở rộng), $h_A$ bằng một nếu cụm mở rộng đầu tiên có tiền tố ``điều kiện'' khớp tiêu đề sau bỏ dấu, ngược lại bằng không. Top3 dùng tối đa ba chunk hiện có. Chunk không có số Điều được giữ độc lập, không hưởng thưởng nhóm.
 
 Nếu ba chunk gần trùng có cùng điểm $s>0$, phần thưởng tổng là $0{,}30s$ thay vì $0{,}10s$ của một chunk có cùng điểm, khi tín hiệu khác bằng nhau. Đây là nguy cơ ưu tiên Điều nhiều đoạn chồng lấn, không phải kết luận mọi Điều dài luôn xếp cao. Cần đối chiếu max-only hoặc gom bằng chứng không trùng trên cùng corpus và bộ câu. Thứ hạng Điều được lưu trong metadata; chunk được xen kẽ theo thứ hạng nhóm, sau đó mở rộng parent nếu bật. Hai cờ xếp hạng Điều và mở rộng parent độc lập.
 
