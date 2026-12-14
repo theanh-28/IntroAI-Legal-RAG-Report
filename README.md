@@ -1,6 +1,6 @@
 # Báo cáo môn học Legal-RAG
 
-> **R09 — Đã hiệu đính mã nguồn, chờ biên dịch chính thức.** Mục 2.1, Bảng 2.1 và đoạn mở đầu Mục 4.1 được chỉnh trên R08. `report.pdf` và `report-overleaf.zip` hiện vẫn là bản R08 đã nghiệm thu (53 trang); chưa dùng chúng làm artifact R09. Cần biên dịch lại bằng XeLaTeX/BibTeX và font chính thức, rồi cập nhật README và [hồ sơ QA](FINAL_QA.md).
+> **R09 — Bản biên dịch chính thức.** Mục 2.1, Bảng 2.1 và đoạn mở đầu Mục 4.1 được hiệu đính trên R08. `report.pdf` và `report-overleaf.zip` đã được tạo lại bằng XeLaTeX/BibTeX với font chính thức; PDF có 53 trang. Xem [hồ sơ QA](FINAL_QA.md).
 
 **Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG** — học phần Nhập môn Trí tuệ Nhân tạo (MAT1206E), Học kỳ 1, năm học 2026–2027, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội. Giảng viên bộ môn: Nguyễn Hải Vinh.
 
@@ -17,7 +17,7 @@ XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](sli
 
 ## Nội dung
 
-Báo cáo gồm 4 chương, không có phụ lục, có phần Kết luận – Hướng phát triển; bản R08 chính thức có 53 trang; số trang R09 sẽ được xác định sau khi biên dịch. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
+Báo cáo gồm 4 chương, không có phụ lục, có phần Kết luận – Hướng phát triển; bản R09 chính thức có 53 trang. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
@@ -41,7 +41,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Lượt R08 được biên dịch và kiểm tra cục bộ bằng `python scripts/package_verify.py --out build-r08-final`; nguồn và ZIP giải nén độc lập đều qua XeLaTeX/BibTeX. Chưa chạy latexmk riêng.
+Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Lượt R09 được biên dịch và kiểm tra cục bộ bằng `python scripts/package_verify.py --out build-r09-final`; nguồn và ZIP giải nén độc lập đều qua XeLaTeX/BibTeX. Chưa chạy latexmk riêng.
 
 ## Overleaf
 
