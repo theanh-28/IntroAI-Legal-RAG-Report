@@ -1,3 +1,14 @@
+# Kiểm tra hiện hành — R04
+
+- Base local và main repo đích cùng là `e2e4e4935443256b3941b803ca6d6b1e53512e37`; tracked working tree sạch trước sửa. `git apply --check`, áp dụng nguyên văn `LEGAL_RAG_REVISION/R04_SOURCE.patch` và `git apply --reverse --check` đều exit 0. Sau cập nhật trạng thái tracker, reverse check riêng hai file reviewer `chapters/chapter3.tex` và `evidence/implementation-review.md` vẫn exit 0.
+- `python scripts/audit_final_numbers.py` exit 0: 25 baseline, 3 candidate, 8 bảng, CI, OOD split, ca lỗi và tỷ lệ độ trễ. Không sửa script hoặc dữ liệu số liệu.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; nguồn và ZIP đều biên dịch XeLaTeX/BibTeX exit 0 với TeX Gyre Termes/Heros và Latin Modern Mono đã nhúng. PDF 47 trang, 43 trang nội dung chính, 4 chương, 8 hình, 19 bảng; số trang liên tục. Text PDF nguồn/ZIP giống nhau. Có 2 underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch.
+- `pdfinfo`, `pdffonts` và `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` đều exit 0. Đã xem contact sheet 47 trang và xem riêng trang PDF 21, 22, 24, 25, 26, 28, 29 để kiểm tra công thức, các bảng mới và ảnh giao diện Chương 3. Không thấy nội dung bị cắt.
+- PDF SHA256 `881def24aa89b1545ec082864ae64b9bfa37f3756df3edab16fb64adaf66dbf7`; ZIP SHA256 `366831470489153dd245fcfdcb14d28d095bd81ffde1ac0de638cdf38c126347`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu; không chạy R05.
+
+## Hồ sơ QA R03 và trước đó (lịch sử, giữ nguyên)
+
 # Kiểm tra hiện hành — R03
 
 - Áp dụng nguyên văn `LEGAL_RAG_REVISION/R03_SOURCE.patch` trên parent `46195909a60178456f44fecb09b923832153d676`; `git apply --check` trước và `git apply --reverse --check` sau áp dụng đều exit 0. Patch chỉ thay `chapters/chapter2.tex`, `figures/architecture.tex`, `figures/chunk-parent.tex` và thêm `figures/architecture-offline.tex`, `figures/proposed-policy.tex`.
