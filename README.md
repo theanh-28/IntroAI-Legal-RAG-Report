@@ -1,5 +1,7 @@
 # Báo cáo môn học Legal-RAG
 
+> **R08 — Source đã khóa, chờ biên dịch chính thức.** Mã nguồn LaTeX tại HEAD là bản R08; `report.pdf`, `report-overleaf.zip` và hồ sơ QA build đang là artifact lịch sử của bản trước cho đến khi agent biên dịch và cập nhật. Không dùng các artifact cũ để nộp. Xem [hướng dẫn chốt bản R08](RELEASE_R08.md).
+
 **Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG** — học phần Nhập môn Trí tuệ Nhân tạo (MAT1206E), Học kỳ 1, năm học 2026–2027, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội. Giảng viên bộ môn: Nguyễn Hải Vinh.
 
 [Đọc báo cáo PDF](report.pdf) · [Project ZIP cho Overleaf](report-overleaf.zip) · [Kiểm tra cuối](FINAL_QA.md) · [Ghi chú rà soát](REVIEW_NOTES.md)
@@ -15,7 +17,7 @@ XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](sli
 
 ## Nội dung
 
-Báo cáo gồm 4 chương, **42 trang nội dung chính / 50 trang tổng cộng**, trong đó phụ lục dài 3 trang. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
+Báo cáo gồm 4 chương, không có phụ lục, gồm bốn chương và Kết luận – Hướng phát triển; preview R08 có 53 trang (font thay thế, chưa phải số trang chính thức). Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
@@ -26,7 +28,7 @@ Báo cáo gồm 4 chương, **42 trang nội dung chính / 50 trang tổng cộn
 
 Hệ thống đối chiếu: [Terivn/Ai_Project](https://github.com/Terivn/Ai_Project). Báo cáo phân biệt extractive mặc định với LLM tùy chọn, không nhận đã huấn luyện hoặc kiểm thử trên tập độc lập. Chương 4 ghi lần chạy gốc và lần chấm lại; định danh và hash đầy đủ nằm trong [evidence/README.md](evidence/README.md).
 
-R06 bổ sung kết luận theo RQ1–RQ3 và phụ lục hồ sơ tái lập (không đánh số chương), gồm commit/manifest ghim, nguồn văn bản, ánh xạ kết quả và quy ước. Xem [audit token candidate](evidence/candidate-token-audit.md) và [đối chiếu 127 mục phản biện](revision/REVIEW_DISPOSITION.md). Slide hiện là bản trước R06, chưa được đồng bộ với báo cáo sửa đổi.
+R08 giữ kết luận theo RQ1–RQ3, loại phụ lục và sơ đồ chính sách mục tiêu; hồ sơ tái lập vẫn nằm ngoài PDF trong `evidence/`. Xem [audit token candidate](evidence/candidate-token-audit.md) và [đối chiếu 127 mục phản biện](revision/REVIEW_DISPOSITION.md). Slide hiện là bản trước R06, chưa được đồng bộ với báo cáo sửa đổi.
 
 ## Biên dịch
 
