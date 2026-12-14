@@ -15,7 +15,7 @@ XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](sli
 
 ## Nội dung
 
-Báo cáo gồm 4 chương, **43 trang nội dung chính / 48 trang tổng cộng**. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
+Báo cáo gồm 4 chương, **42 trang nội dung chính / 50 trang tổng cộng**, trong đó phụ lục dài 3 trang. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
@@ -25,6 +25,8 @@ Báo cáo gồm 4 chương, **43 trang nội dung chính / 48 trang tổng cộn
 | 4 | Thiết lập thực nghiệm, metric, so sánh truy hồi/sinh, ứng viên chia token, CI, hành vi ngoài miền và bảy trường hợp/nhóm lỗi. |
 
 Hệ thống đối chiếu: [Terivn/Ai_Project](https://github.com/Terivn/Ai_Project). Báo cáo phân biệt extractive mặc định với LLM tùy chọn, không nhận đã huấn luyện hoặc kiểm thử trên tập độc lập. Chương 4 ghi lần chạy gốc và lần chấm lại; định danh và hash đầy đủ nằm trong [evidence/README.md](evidence/README.md).
+
+R06 bổ sung kết luận theo RQ1–RQ3 và phụ lục hồ sơ tái lập (không đánh số chương), gồm commit/manifest ghim, nguồn văn bản, ánh xạ kết quả và quy ước. Xem [audit token candidate](evidence/candidate-token-audit.md) và [đối chiếu 127 mục phản biện](revision/REVIEW_DISPOSITION.md). Slide hiện là bản trước R06, chưa được đồng bộ với báo cáo sửa đổi.
 
 ## Biên dịch
 
@@ -37,7 +39,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Lượt R05 biên dịch cục bộ bằng MiKTeX XeLaTeX/BibTeX tại thư mục build ngoài repo; chưa chạy latexmk vì máy thiếu Perl.
+Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Lượt R06 biên dịch cục bộ bằng MiKTeX XeLaTeX/BibTeX tại thư mục build ngoài repo; chưa chạy latexmk vì máy thiếu Perl.
 
 ## Overleaf
 
@@ -58,7 +60,7 @@ python scripts/make_tables.py
 python scripts/audit_final_numbers.py
 ```
 
-`scripts/prepare_evidence.py --project <đường-dẫn-hệ-thống>` đọc các artifact có sẵn và kiểm tra metric; không chạy mô hình hoặc benchmark. `scripts/package_verify.py` đóng gói và biên dịch bản ZIP giải nén; xem `--help` để truyền bộ TeX cục bộ. Script là công cụ rà soát, không cần trên Overleaf.
+`scripts/prepare_evidence.py --project <đường-dẫn-hệ-thống>` là script chuẩn bị bằng chứng ban đầu (baseline); không chạy lại trên bản R06 vì có thể ghi đè hồ sơ dẫn xuất hiện hành. Khôi phục `evidence/original/` từ đúng snapshot và đối chiếu hash như [evidence/README.md](evidence/README.md); không dựng lại chỉ mục hoặc chạy benchmark. `scripts/package_verify.py` đóng gói và biên dịch bản ZIP giải nén; xem `--help` để truyền bộ TeX cục bộ. Script là công cụ rà soát, không cần trên Overleaf.
 
 ## Phạm vi bằng chứng
 

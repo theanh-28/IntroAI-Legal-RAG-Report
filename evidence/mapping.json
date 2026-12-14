@@ -17,5 +17,8 @@
   "tables/candidate.tex": "candidate-rebuilt.json, candidate results at pinned snapshot; distinct from original B2",
   "tables/ci.tex": "ci95.joint_strict in pinned raw results, bootstrap seed 13, 1000 resamples",
   "tables/ood-split.tex": "llm/ood_hard/results.json per_question by ID, mode, observed_behavior",
-  "error_cases_extra": "cases-extra.json from pinned o22-o27, r08, q21/q22 saved rows"
+  "error_cases_extra": "cases-extra.json from pinned o22-o27, r08, q21/q22 saved rows",
+  "candidate_token_audit": "candidate-token-audit.md; audit_chunks_b2.txt input_sha256 matches candidate-rebuilt.json corpus_sha256; historical audit, not original B2",
+  "chapters/appendix.tex": "provenance.json, candidate-rebuilt.json, candidate-token-audit.md; pinned data/corpus/documents.jsonl metadata and actual source_url fields; cases and UI evidence",
+  "revision/REVIEW_DISPOSITION.md": "127 documentary findings and separate SYS01–SYS08 open system tasks"
 }

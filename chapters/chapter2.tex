@@ -78,7 +78,7 @@ Trường Chương, Mục và Khoản có thể được lưu riêng, nhưng hea
 
 Với Điều 139, chunk c0/c1 cùng chứa Khoản 3, c1/c2 cùng chứa Khoản 4; việc chồng lấn giúp giữ liên tục nhưng có thể đếm lặp tín hiệu khi gom top chunk của Điều. Phương án chia token đặt ngân sách 120 token (tính cả header) và giảm nguy cơ vượt giới hạn encoder. Số liệu Chương 4 cho thấy ứng viên dựng lại giảm joint strict trên cả ba bộ có đáp án; do đó đây là cải tiến kỹ thuật cần đánh giá, không phải chỉ mục dùng trong các kết quả baseline.
 
-Các định danh trong ví dụ có tiền tố chung \code{bo-luat-lao-dong-2019::a139::}; ba chunk có hậu tố \code{c0}, \code{c1}, \code{c2} và parent có hậu tố \code{full}. Cách chia token nhằm giảm nguy cơ encoder cắt mất phần cuối của chunk, nhưng chưa có kiểm toán truncation trên đúng artifact ứng viên dựng lại để xác nhận mức giảm.
+Các định danh trong ví dụ có tiền tố chung \code{bo-luat-lao-dong-2019::a139::}; ba chunk có hậu tố \code{c0}, \code{c1}, \code{c2} và parent có hậu tố \code{full}. Log kiểm toán token có hash đầu vào trùng với corpus candidate dựng lại, ghi tối đa 120 token và không chunk nào vượt 128 token (xem Chương~\ref{chap:evaluation} và phụ lục). Kết quả này chỉ áp dụng cho chuỗi đã kiểm toán, không bảo đảm giữ đủ bằng chứng ở tầng chọn ngữ cảnh.
 
 \begin{figure}[htbp]\centering\input{figures/chunk-parent}
 \caption{Minh họa chunk và parent lấy từ Điều 139 trong corpus baseline; nội dung trong ô đã lược trích.}\label{fig:chunk}\end{figure}

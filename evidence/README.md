@@ -27,6 +27,12 @@ biên dịch LaTeX và tái tạo hình từ số liệu đã trích xuất khô
 - `mapping.json`: ánh xạ artifact → bảng/hình/đoạn minh họa.
 - `build/`: log và kết quả nghiệm thu tài liệu, tạo khi đóng gói.
 
+## R06 — Bổ sung và cách khôi phục bằng chứng
+
+`candidate-token-audit.md` đối chiếu hash đầu vào log audit với corpus SHA-256 của candidate dựng lại; log báo 0/6.981 chunk vượt 128 token, không gán cho B2 gốc. Đây là đối chiếu artifact lịch sử, không chạy lại tokenizer. `revision/REVIEW_DISPOSITION.md` ở gốc repository phân loại 127 mục phản biện; SYS01–SYS08 vẫn OPEN.
+
+Để tái lập audit, dùng checkout riêng của `Terivn/Ai_Project` tại `92c170ac859d060109e2f183c7263b7edd9daac3`, sao chép các file nguồn vào `evidence/original/` theo đường dẫn tương đối trong `provenance.json`, `candidate-rebuilt.json` và `cases-extra.json`; bổ sung `data/eval/final_report.json` và ba `data/eval/final/candidate/{questions,robustness,demo_questions}/results.json` nếu thiếu. Đối chiếu hash file đã lưu và giữ byte gốc; nếu không khớp, dừng và kiểm tra nguồn/line ending, không sửa expected hash hoặc metric để audit pass. Không chạy lại `prepare_evidence.py` trên bản R06 vì script chuẩn bị ban đầu có thể ghi đè evidence đã duyệt. Audit, sinh bảng/hình và package verify không chạy mô hình.
+
 ## Các kiểm tra đã chạy
 
 Script `prepare_evidence.py` đọc 25 báo cáo, xác nhận k=10, warmup=3, cùng danh tính manifest, cùng dataset cho các biến thể, dense hoạt động trên cùng chỉ mục. Nó tính lại từ đầu ra đã lưu: Recall/Full recall/MRR/Hit@1, citation P/R/F1, joint strict và hành vi từng câu. Các khối tổng hợp retrieval/citation/joint/behavior/answers/latency/generation/claims được đối chiếu với aggregate theo mã hiện tại; không thay dữ liệu gốc. So sánh từng danh sách truy hồi giữa extractive và LLM trùng nhau trên cả năm bộ.

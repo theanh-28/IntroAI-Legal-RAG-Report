@@ -1,3 +1,15 @@
+# Kiểm tra hiện hành — R06
+
+- Parent local và main repo đích: `73e4988c08e0ae4ee212e21648603b5e8db7db63`. Patch gốc R06 SHA256 `166068bab2efad8338a3d47726baac56a3749b478d2773d260493f23fae6555b`; `git apply --check`, áp dụng và reverse check đã đạt trước lượt sửa bổ sung. Patch sửa lệnh của reviewer SHA256 `5188a8a921e8f695d9ad04dcef02dc2561726fcd294ed3175fba85d57e49f0d3`; `git apply --check`, áp dụng và reverse check đều exit 0. Không chạy lại `prepare_evidence.py`, không sửa repository hệ thống hoặc slides.
+- `python scripts/audit_final_numbers.py` exit 0 trước và sau generator; `python scripts/make_tables.py` và `python scripts/draw_results.py` exit 0. Ba PDF biểu đồ sinh lại có text và pixel render giống bản base; diff nhị phân do metadata thời điểm tạo.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; XeLaTeX/BibTeX nguồn và ZIP đều exit 0. PDF 50 trang, 42 trang nội dung chính, 3 trang phụ lục, 4 chương, 8 hình và 21 bảng. Text PDF nguồn/ZIP giống nhau. Hai underfull boxes; không có overfull, missing glyph, undefined citation/reference hoặc lỗi biên dịch. Font TeX Gyre Termes/Heros và Latin Modern Mono được nhúng.
+- `appendix_command_spacing_verified=true`: trên trang vật lý 49 (trang in 48), cả bốn lệnh `python scripts/audit_final_numbers.py`, `python scripts/make_tables.py`, `python scripts/draw_results.py`, `python scripts/package_verify.py --out build-review` xuất hiện đúng một lần theo `pdftotext`. Render 50 trang ở 150 dpi; xem contact sheet và xem kỹ các trang bảng, công thức, sơ đồ, ảnh giao diện, kết luận, phụ lục. Đối chiếu ảnh render trước/sau sửa bổ sung: chỉ trang vật lý 49 thay đổi, lệnh hiển thị đúng và không bị cắt.
+- PDF có 36 bookmark, 77 liên kết nội bộ có đích trang hợp lệ và 31 liên kết HTTPS. Số trang in liên tục 1–49 từ trang vật lý 2–50.
+- PDF SHA256 `f8ca37c9af9d560f3578405142e9334e3ecf8414c8cdc64f2f2f9a326b460d94`; ZIP SHA256 `3271b7fb0757c2d6c189e636574fc47fc352dc6961d5559c006af6a7dc8595f5`.
+- Chưa kiểm tra Overleaf trực tuyến. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu độc lập; chưa chốt bản nộp, không chạy R07.
+
+## Hồ sơ QA R05 và trước đó (lịch sử, giữ nguyên)
+
 # Kiểm tra hiện hành — R05
 
 - Base local và main repo đích cùng là `8ca614180db2aaf3d379c8967cc828550c643364`; tracked working tree sạch trước sửa. `git apply --check`, áp dụng nguyên văn `LEGAL_RAG_REVISION/R05_SOURCE.patch` và `git apply --reverse --check` đều exit 0. Source LaTeX và tài liệu reviewer không được sửa ngoài patch.

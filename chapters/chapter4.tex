@@ -95,7 +95,7 @@ Một rubric cải tiến cần tách hành động kỳ vọng, chủ thể, h�
 \end{table}
 
 \begin{table}[htbp]\centering\small
-\caption{Chất lượng đầu cuối theo joint strict lịch sử và độ trễ trung vị của các cấu hình truy hồi.}\label{tab:retrieval-e2e}
+\caption{Chất lượng đầu cuối (25/18/11 câu có đáp án) và p50 tổng (30/18/14 câu) của các cấu hình truy hồi.}\label{tab:retrieval-e2e}
 \input{tables/retrieval-e2e}
 \end{table}
 
@@ -115,13 +115,13 @@ Hybrid là lựa chọn triển khai của nhóm vì thứ hạng dev và robust
 \section{Ảnh hưởng của chỉ mục ứng viên chia token}
 
 \begin{table}[htbp]\centering\small
-\caption{Baseline (B) và chỉ mục ứng viên dựng lại (C) trên cùng bộ câu hỏi; không phải đối chiếu với artifact B2 gốc.}\label{tab:candidate}
+\caption{Baseline (B) và candidate dựng lại (C); metric trên 25/18/11 câu có đáp án, p50 trên 30/18/14 câu. Không phải artifact B2 gốc.}\label{tab:candidate}
 \input{tables/candidate}
 \end{table}
 
-Baseline có 3.281 chunk và 697 parent, còn chỉ mục ứng viên dựng lại có 6.981 chunk và 1.216 parent. Corpus hash của ứng viên dựng lại bắt đầu bằng 97b96ddc2032184a, khác hash của B2 gốc fd9fcdcf81d4de7b; vì vậy không được gộp kết quả của hai artifact. Giới hạn ngân sách token là một biện pháp giảm nguy cơ truncation, không phải cam kết chất lượng đầu cuối. Không công bố tỷ lệ truncation bằng không cho ứng viên dựng lại nếu chưa có kiểm toán tokenizer trên đúng corpus của ứng viên.
+Baseline có 3.281 chunk và 697 parent, còn chỉ mục ứng viên dựng lại có 6.981 chunk và 1.216 parent. Corpus hash của ứng viên dựng lại bắt đầu bằng 97b96ddc2032184a, khác hash của B2 gốc fd9fcdcf81d4de7b; vì vậy không được gộp kết quả của hai artifact. Giới hạn ngân sách token là một biện pháp giảm nguy cơ truncation, không phải cam kết chất lượng đầu cuối. Log \code{audit_chunks_b2.txt} của lần dựng lại có SHA-256 đầu vào trùng corpus candidate nêu trên, revision tokenizer \code{e8f8c211226b894fcb81acc59f3b34ba3efd5f42}. Log đếm 656.095 token trên 6.981 chunk, gồm special token, không padding/truncation khi đếm; trung bình 93,98, tối đa 120, không chunk nào vượt 128. Số token vượt giới hạn runtime trong phép đếm là 0 (0,00\%); không suy ra tất cả bằng chứng pháp lý được giữ ở các tầng sau. Phụ lục ghi nguồn và định danh; không gán audit này cho artifact B2 gốc.
 
-Joint strict giảm từ 22/25 xuống 20/25 ở dev, từ 7/18 xuống 5/18 ở robustness và từ 9/11 xuống 7/11 ở Demo. Ở Demo, MRR tăng từ 0,808 lên 0,894 nhưng citation F1 và joint strict giảm. Do cách chia đoạn đồng thời thay đổi số chunk, số parent và độ dài, kết quả không cô lập duy nhất ảnh hưởng của giới hạn token. Các giả thuyết cần kiểm tra gồm phân mảnh ngữ cảnh pháp lý, phân bố điểm BM25, lặp bằng chứng khi gom top chunk và khả năng giữ đủ điều kiện trong ngữ cảnh cuối. Để kiểm chứng, cần so sánh cùng cấu hình, audit truncation thực tế và đo tỷ lệ bằng chứng sống qua từng tầng (retrieval, xếp hạng Điều, chọn context, chọn câu). Trong các phép so sánh chính, nhóm giữ baseline làm đối chứng nhất quán; không gọi phương án token là cải thiện chất lượng đã được chứng minh.
+Joint strict giảm từ 22/25 xuống 20/25 ở dev, từ 7/18 xuống 5/18 ở robustness và từ 9/11 xuống 7/11 ở Demo. Ở Demo, MRR tăng từ 0,808 lên 0,894 nhưng citation F1 và joint strict giảm. Do cách chia đoạn đồng thời thay đổi số chunk, số parent và độ dài, kết quả không cô lập duy nhất ảnh hưởng của giới hạn token. Các giả thuyết cần kiểm tra gồm phân mảnh ngữ cảnh pháp lý, phân bố điểm BM25, lặp bằng chứng khi gom top chunk và khả năng giữ đủ điều kiện trong ngữ cảnh cuối. Để kiểm chứng nguyên nhân, cần so sánh có kiểm soát và đo tỷ lệ bằng chứng sống qua từng tầng (retrieval, xếp hạng Điều, chọn context, chọn câu). Trong các phép so sánh chính, nhóm giữ baseline làm đối chứng nhất quán; không gọi phương án token là cải thiện chất lượng đã được chứng minh.
 
 \section{Kết quả trả lời và so sánh extractive--LLM}
 
@@ -146,7 +146,7 @@ Thời gian LLM phân tán hơn và phụ thuộc độ dài ngữ cảnh, đầ
 
 Trong 99 câu của cấu hình LLM, bộ đếm nguồn ghi nhận 93 câu có lượt gọi mô hình, 81 đầu ra cuối có mode LLM và 12 fallback; sáu câu còn lại là article-lookup không gọi LLM. Đây là phân loại theo câu và chế độ đầu ra cuối, không nhất thiết là số HTTP request thực tế vì có retry. Một fallback vẫn có thể tiêu token. Trên 30 câu dev, 25 đầu ra cuối mang mode LLM và năm fallback; không gọi 25 trường hợp là 25 câu trả lời đúng. Claim support trung bình 0,667 được tính trên 30 báo cáo claim, kể cả đầu ra bị loại; không phải tỷ lệ claim đúng theo chuyên gia.
 
-Tỷ lệ thực sự trả lời trên 25 câu có đáp án của bộ cơ sở là 25/25 ở extractive và 24/25 ở cấu hình LLM, nhưng số đạt hành vi ``trả lời và đủ cụm'' tương ứng là 24/25 và 23/25. Joint strict còn thấp hơn vì yêu cầu căn cứ và hỗ trợ. Những mẫu số khác nhau này giải thích vì sao không gọi tỷ lệ trả lời là độ chính xác. Sự đánh đổi quan sát được là LLM hỗ trợ diễn đạt và từ chối tốt hơn ở một số câu khó, với độ trễ cao hơn và chất lượng không đồng đều giữa các bộ.
+Tỷ lệ thực sự trả lời trên 25 câu có đáp án của bộ cơ sở là 25/25 ở extractive và 24/25 ở cấu hình LLM, nhưng số đạt hành vi ``trả lời và đủ cụm'' tương ứng là 24/25 và 23/25. Joint strict còn thấp hơn vì yêu cầu căn cứ và hỗ trợ. Những mẫu số khác nhau này giải thích vì sao không gọi tỷ lệ trả lời là độ chính xác. Sự đánh đổi quan sát được là cấu hình LLM không khẳng định nhiều hơn trên một số nhóm câu khó, với độ trễ cao hơn và joint strict không đồng đều giữa các bộ; chưa có phép đo độc lập về chất lượng diễn đạt.
 
 \begin{table}[htbp]\centering\small
 \caption{Khoảng tin cậy bootstrap 95\% của joint strict lịch sử theo câu.}\label{tab:ci}
@@ -158,7 +158,7 @@ Khoảng tin cậy bootstrap theo câu (1.000 lần lấy mẫu lại, seed 13, 
 \section{Khả năng xử lý câu hỏi khó, ngoài phạm vi và mơ hồ}
 
 \begin{table}[htbp]\centering\small
-\caption{Kết quả hành vi theo nhãn kỳ vọng; LLM là cấu hình có fallback}\label{tab:behavior}
+\caption{Kết quả hành vi theo nhãn kỳ vọng; LLM gồm fallback. Ba hàng Demo lần lượt là answer (11), refuse (2), clarify (1); hai nhãn cuối đều chấm không khẳng định.}\label{tab:behavior}
 \input{tables/behavior}
 \end{table}
 
