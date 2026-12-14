@@ -1,3 +1,15 @@
+# Kiểm tra hiện hành — R08
+
+- Base bàn giao `71fda1e0e5cc1f78f2591a238aa4ef8945c65299` trên `main`; source học thuật R08 giữ nguyên. Trạng thái: `BUILT_LOCAL_NOT_PUSHED`.
+- `python scripts/package_verify.py --out build-r08-final` exit 0. Nguồn và ZIP giải nén độc lập đều qua XeLaTeX/BibTeX với mã thoát `[0, 0, 0, 0]`; text PDF nguồn/ZIP giống nhau.
+- PDF 53 trang (48 trang nội dung chính), 4 chương, không phụ lục, 7 hình, 21 bảng, 9 tài liệu tham khảo. Số trang in 1–52 liên tục từ trang vật lý 2–53.
+- `pdfinfo`, `pdffonts`, `pdftoppm -r 150 -png report.pdf build-r08-final/page` exit 0. TeX Gyre Termes, TeX Gyre Heros và Latin Modern Mono nhúng; các font toán và font sẵn trong hình vector cũng nhúng. Đã xem contact sheet toàn bộ 53 trang và các trang vật lý 8, 16, 27, 32, 38, 41, 44, 47, 53 ở kích thước đầy đủ: công thức, sơ đồ, bảng, ảnh giao diện, kết luận và tài liệu tham khảo không bị cắt.
+- PDF có 34 bookmark, 85 liên kết nội bộ có đích hợp lệ và 24 liên kết HTTPS. Không có overfull/underfull box, missing glyph hoặc undefined citation/reference. Cảnh báo duy nhất từ Python: API `fitz` đã deprecated; không ảnh hưởng build.
+- PDF SHA256 `0f358aee290595c8dc67418263693db78e6dbf8dc942f69814727e65a3e5f044`; ZIP SHA256 `c37150f19dc3c07972cde05226d50b1421fe7b41a78474dce431598ec9db975b`.
+- Chưa kiểm tra Overleaf trực tuyến. Không chạy benchmark, generator hoặc audit số liệu trong lượt build R08; không sửa LaTeX, slide hay hệ thống Legal-RAG.
+
+## Hồ sơ QA R06 và trước đó (lịch sử, giữ nguyên)
+
 # Kiểm tra hiện hành — R06
 
 - Parent local và main repo đích: `73e4988c08e0ae4ee212e21648603b5e8db7db63`. Patch gốc R06 SHA256 `166068bab2efad8338a3d47726baac56a3749b478d2773d260493f23fae6555b`; `git apply --check`, áp dụng và reverse check đã đạt trước lượt sửa bổ sung. Patch sửa lệnh của reviewer SHA256 `5188a8a921e8f695d9ad04dcef02dc2561726fcd294ed3175fba85d57e49f0d3`; `git apply --check`, áp dụng và reverse check đều exit 0. Không chạy lại `prepare_evidence.py`, không sửa repository hệ thống hoặc slides.
