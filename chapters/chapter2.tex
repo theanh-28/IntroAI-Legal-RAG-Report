@@ -1,28 +1,38 @@
 \chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}\label{chap:design}
 \section{Phát biểu bài toán và yêu cầu}
 
-Bài toán là tra cứu quy định trên một corpus hữu hạn bằng câu hỏi tiếng Việt, không phải tư vấn hoặc xác định hiệu lực pháp lý theo thời gian thực. Đầu vào gồm câu hỏi $q$, lựa chọn văn bản (nếu có) và phương thức truy hồi. Người dùng có thể chỉ định số Điều, phiên bản hoặc số hiệu văn bản trong câu hỏi; những thông tin này cần được bảo toàn như ràng buộc của nhiệm vụ. Nếu chủ thể, hoạt động hoặc thời điểm cần thiết chưa được nêu, nhiệm vụ yêu cầu làm rõ trước khi khẳng định. Mô hình kết quả lý tưởng gồm hành động answer/refuse/clarify/error, văn bản trả lời $a$, tập căn cứ $C$, điểm đánh giá bằng chứng $\gamma$ và cờ đủ bằng chứng $e$. Trong triển khai hiện tại, các trường nội bộ và mode chưa hiện thực đủ bốn hành động như một chính sách hội thoại; điểm $\gamma$ là heuristic không hiệu chuẩn, không phải xác suất câu trả lời đúng. Không đồng nhất confidence và $e$ với độ chính xác pháp lý.
+Bài toán của đồ án là hỗ trợ tra cứu quy định trên một tập ngữ liệu pháp luật hữu hạn bằng câu hỏi tiếng Việt. Đầu vào gồm câu hỏi, lựa chọn văn bản nếu có và phương thức truy hồi. Đầu ra gồm nội dung trả lời, danh sách căn cứ, điểm đánh giá bằng chứng và cảnh báo. Có thể biểu diễn phần kết quả hỏi đáp bằng bộ $(a,C,\gamma,e)$, trong đó $a$ là nội dung trả lời, $C$ là tập căn cứ, $\gamma$ là điểm đánh giá bằng chứng và $e$ là cờ đủ bằng chứng. Điểm $\gamma$ được tính theo heuristic, chưa được hiệu chuẩn thành xác suất trả lời đúng; cờ $e$ cũng không bảo đảm nội dung đúng về mặt pháp lý.
 
-Người dùng mục tiêu là người cần tra cứu một nội dung trong corpus nhưng chưa biết số Điều. Các câu hỏi được ưu tiên gồm thời hạn, độ tuổi, mức hưởng, điều kiện, đối tượng, định nghĩa và câu hỏi có/không. Người dùng cũng có thể nêu rõ văn bản và số Điều để tra cứu trực tiếp. Nhóm không đặt mục tiêu tự động giải quyết hồ sơ thực tế, suy luận chứng cứ hoặc xác định quyền lợi cá nhân khi thiếu dữ kiện.
+Người dùng mục tiêu là người cần tìm một quy định trong ngữ liệu nhưng chưa biết chính xác số Điều hoặc thuật ngữ pháp lý. Hệ thống ưu tiên các câu hỏi về thời hạn, độ tuổi, mức hưởng, điều kiện, đối tượng, định nghĩa và câu hỏi có/không; đồng thời hỗ trợ tra cứu trực tiếp khi người dùng nêu văn bản và số Điều. Tên văn bản, số hiệu và phiên bản được chỉ định cần được giữ đúng phạm vi truy vấn. Đồ án không nhằm giải quyết hồ sơ thực tế, xác định quyền lợi cá nhân hoặc kiểm tra hiệu lực pháp lý theo thời gian thực.
 
-Yêu cầu chức năng được hình thành từ quá trình tra cứu: tiếp nhận câu hỏi, tìm nội dung liên quan, chọn câu trả lời và cho phép quay lại căn cứ. Khi câu hỏi nằm ngoài tài liệu hoặc quá mơ hồ, hệ thống cần hạn chế khẳng định. Tuy nhiên, khả năng yêu cầu làm rõ theo hội thoại chưa được triển khai hoàn chỉnh; đây là yêu cầu còn phải phát triển và được đưa vào đánh giá thay vì mặc định đã đáp ứng.
+Các yêu cầu chức năng xuất phát từ quá trình tra cứu: tiếp nhận câu hỏi, tìm căn cứ, lựa chọn nội dung trả lời và cho phép người dùng đối chiếu nguồn. Khi bằng chứng không đủ, hệ thống cần hạn chế khẳng định; khi thiếu dữ kiện thiết yếu, cần yêu cầu làm rõ và phân biệt tình huống này với lỗi kỹ thuật. Bảng~\ref{tab:requirements} tổng hợp các yêu cầu, cách thiết kế và tiêu chí kiểm tra.
 
-\begin{table}[htbp]\centering\small
-\caption{Yêu cầu thiết kế, bằng chứng và trạng thái hiện tại}\label{tab:requirements}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm}YY>{\raggedright\arraybackslash}p{2.15cm}}\toprule
-Yêu cầu & Tiêu chí kiểm tra & Bằng chứng hiện có & Trạng thái\\\midrule
-Tra cứu có căn cứ & Căn cứ đúng xuất hiện và được chọn & Hybrid--extractive: Dev Hit@10 25/25, joint strict 22/25 & Đạt một phần\\
-Truy nguyên nguồn & Căn cứ đúng văn bản--Điều, đủ Khoản và hỗ trợ mệnh đề & Có citation định danh; q25/r05 vẫn sai & Đạt một phần\\
-Trả lời cục bộ & Có đường extractive không cần LLM, với chỉ mục đã chuẩn bị & Hai đường triển khai; ảnh q05 BM25 offline & Có minh chứng chức năng\\
-Giữ phạm vi/phiên bản & Không thay phiên bản nêu rõ bằng luật khác & o08 hỏi Lao động 2012, trả Lao động 2019 & Chưa đạt\\
-Trả đúng thuộc tính & Điều được chọn hỗ trợ đúng chủ thể, hành vi và thuộc tính & r05 thiếu mốc cần hỏi; 6/6 bẫy tra cứu Điều vẫn khẳng định & Chưa đạt đầy đủ\\
-Từ chối khi thiếu căn cứ & Không khẳng định nội dung không được hỗ trợ; tách lỗi kỹ thuật & 6/27 và 21/27 OOD theo rule cũ & Chưa đạt đầy đủ\\
-Làm rõ & Hỏi đúng thông tin thiếu trước khi trả lời & 1/10 và 2/10 không khẳng định; chưa đo câu hỏi làm rõ & Chưa đạt\\
-Tương tác và quan sát & Tiếp nhận câu hỏi, hiển thị nội dung và căn cứ & Có CLI/API/web; ảnh q05 thực tế BM25 offline & Có minh chứng chức năng\\
-Đánh giá tái lập & Cùng artifact, lưu đầu ra, tách metric, có test độc lập & Có provenance, chưa có test độc lập & Đạt một phần\\
-\bottomrule\end{tabularx}\end{table}
+\begin{table}[!htbp]
+\centering\small
+\caption{Yêu cầu thiết kế và tiêu chí kiểm tra}\label{tab:requirements}
+\begingroup
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}YY@{}}
+\toprule
+\textbf{Yêu cầu} & \textbf{Cách thiết kế} & \textbf{Tiêu chí kiểm tra}\\
+\midrule
+Tra cứu tiếng Việt & Token nhiều kênh, embedding đa ngữ và phân tích câu hỏi & Tìm được căn cứ phù hợp dù câu hỏi diễn đạt khác hoặc không dấu\\
+Truy nguyên nguồn & Lưu định danh văn bản, Điều, chunk và URL & Xác định được nguồn thực sự dùng để trả lời, đối chiếu nội dung với căn cứ\\
+Chất lượng trả lời & Xếp hạng theo Điều, chọn ngữ cảnh và nội dung trả lời & Trả đúng chủ thể, hành vi, thuộc tính và điều kiện được hỏi\\
+Phạm vi văn bản & Nhận diện tên văn bản và thông tin định danh trong câu hỏi & Không thay văn bản hoặc phiên bản được chỉ định bằng văn bản khác\\
+Trả lời cục bộ & Phương thức trích xuất không phụ thuộc LLM & Có thể trả lời không cần mô hình sinh khi đã chuẩn bị tài nguyên\\
+Xử lý thiếu căn cứ & Điểm đánh giá bằng chứng, từ chối và cảnh báo; cần hoàn thiện hỏi làm rõ & Không đưa ra khẳng định khi thiếu căn cứ; hỏi đúng thông tin còn thiếu; phân biệt lỗi kỹ thuật\\
+Tương tác & CLI, API và giao diện web & Tiếp nhận câu hỏi, hiển thị câu trả lời và cho phép đối chiếu nguồn\\
+Đánh giá & Lưu đầu ra từng câu, giữ định danh dữ liệu và dùng nhiều thước đo & Đánh giá riêng truy hồi, trích dẫn, nội dung và hành vi; hướng tới kiểm tra độc lập\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}
+\FloatBarrier
 
-Về phi chức năng, hệ thống cần dễ triển khai cho một đồ án, có thể sử dụng CPU ở đường extractive và quan sát được trạng thái xử lý. Thiết kế không phụ thuộc bắt buộc vào một mô hình sinh trả phí. Dù vậy, ``không dùng LLM'' không có nghĩa mọi chi phí vận hành bằng không: vẫn cần bộ nhớ, tài nguyên tính toán và chuẩn bị dữ liệu. Tương tự, embedding neural chỉ chạy không mạng khi trọng số đã có sẵn.
+Các tiêu chí trên là yêu cầu cần đạt, không phải kết quả nghiệm thu của hệ thống. Trong triển khai hiện tại, khả năng giữ đúng phiên bản, kiểm tra thuộc tính được hỏi và yêu cầu làm rõ chưa được hoàn thiện. Minh chứng chức năng được trình bày ở Chương~3; mức độ đáp ứng về truy hồi, nội dung trả lời và hành vi khi thiếu căn cứ được phân tích ở Chương~4.
+
+Về yêu cầu phi chức năng, hệ thống cần dễ triển khai trong phạm vi đồ án, hỗ trợ vận hành phương thức trích xuất trên CPU và cho phép quan sát quá trình xử lý. Phương thức này không phụ thuộc bắt buộc vào mô hình sinh, nhưng vẫn cần tài nguyên tính toán, bộ nhớ và dữ liệu đã chuẩn bị. Mô hình embedding neural chỉ có thể chạy không cần mạng khi các trọng số cần thiết đã có sẵn.
 
 \FloatBarrier
 

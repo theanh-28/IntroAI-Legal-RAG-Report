@@ -1,7 +1,7 @@
 \chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}\label{chap:evaluation}
 \section{Mục tiêu và thiết lập thực nghiệm}
 
-Các phép đo được tổ chức theo ba câu hỏi ở Mở đầu: RQ1 so sánh truy hồi và chỉ mục, RQ2 so sánh phương thức trả lời, RQ3 kiểm tra hành vi khi câu hỏi khó hoặc thiếu căn cứ. Đầu tiên trình bày cấu hình, dữ liệu và thước đo; tiếp đó phân tích kết quả định lượng và các trường hợp thất bại. Không đặt ngưỡng đạt sau khi quan sát kết quả.
+Các phép đo được tổ chức theo ba câu hỏi ở Mở đầu: RQ1 so sánh truy hồi và chỉ mục, RQ2 so sánh phương thức trả lời, RQ3 kiểm tra hành vi khi câu hỏi khó hoặc thiếu căn cứ. Qua đó, chương này đối chiếu các yêu cầu về truy hồi, căn cứ, chất lượng trả lời và hành vi trong Bảng~\ref{tab:requirements} với kết quả thực tế. Những minh chứng về chức năng và giao diện đã được trình bày ở Chương~3. Sau phần thiết lập, dữ liệu và thước đo, chương phân tích kết quả định lượng và các trường hợp thất bại. Không đặt ngưỡng đạt sau khi quan sát kết quả.
 
 Các cấu hình chính dùng chung corpus bảy văn bản, chỉ mục baseline 3.281 chunk và embedding MiniLM 384 chiều. Không huấn luyện lại mô hình trong phép so sánh. BM25, Dense và Hybrid thay đổi nhánh lấy ứng viên; heuristic, xếp hạng theo Điều và mở rộng parent được giữ. Một cấu hình phụ tắt xếp hạng mức Điều nhưng vẫn giữ mở rộng parent để khảo sát vai trò thứ tự nhóm căn cứ. Đây không phải so sánh một hệ BM25 thuần với một hệ dense thuần hoàn toàn không dùng đặc trưng khác: heuristic và bộ chọn câu vẫn là những thành phần chung.
 

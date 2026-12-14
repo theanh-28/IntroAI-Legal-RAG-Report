@@ -1,6 +1,6 @@
 # Báo cáo môn học Legal-RAG
 
-> **R08 — Bản biên dịch chính thức.** `report.pdf` và `report-overleaf.zip` được tạo từ source R08 đã khóa bằng XeLaTeX/BibTeX và font chính thức. PDF có 53 trang; xem [hồ sơ QA](FINAL_QA.md) và [hướng dẫn R08](RELEASE_R08.md).
+> **R09 — Đã hiệu đính mã nguồn, chờ biên dịch chính thức.** Mục 2.1, Bảng 2.1 và đoạn mở đầu Mục 4.1 được chỉnh trên R08. `report.pdf` và `report-overleaf.zip` hiện vẫn là bản R08 đã nghiệm thu (53 trang); chưa dùng chúng làm artifact R09. Cần biên dịch lại bằng XeLaTeX/BibTeX và font chính thức, rồi cập nhật README và [hồ sơ QA](FINAL_QA.md).
 
 **Xây dựng hệ thống hỏi đáp văn bản pháp luật Việt Nam bằng RAG** — học phần Nhập môn Trí tuệ Nhân tạo (MAT1206E), Học kỳ 1, năm học 2026–2027, Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội. Giảng viên bộ môn: Nguyễn Hải Vinh.
 
@@ -17,7 +17,7 @@ XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](sli
 
 ## Nội dung
 
-Báo cáo gồm 4 chương, không có phụ lục, có phần Kết luận – Hướng phát triển; bản chính thức có 53 trang. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
+Báo cáo gồm 4 chương, không có phụ lục, có phần Kết luận – Hướng phát triển; bản R08 chính thức có 53 trang; số trang R09 sẽ được xác định sau khi biên dịch. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
