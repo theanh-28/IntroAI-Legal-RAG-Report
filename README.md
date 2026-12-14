@@ -15,7 +15,7 @@ XeLaTeX. Xem [hướng dẫn slide](slides/README.md) và [kiểm tra slide](sli
 
 ## Nội dung
 
-Báo cáo gồm 4 chương, **36 trang nội dung chính / 40 trang tổng cộng**. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
+Báo cáo gồm 4 chương, **40 trang nội dung chính / 44 trang tổng cộng**. Bìa ghi danh sách bốn thành viên và mã sinh viên; trang Thông tin dự án có bảng Phân công công việc theo phương án đã trao đổi. STT nhóm 16 đã được người giám sát cung cấp. Bìa ghi Hà Nội, 12/2026; không điền khoa, lớp hành chính hoặc ngày nộp cụ thể chưa được cung cấp. Số trang bắt đầu từ 1 tại Thông tin dự án và liên tục đến hết; không có danh mục hình/bảng riêng.
 
 | Chương | Nội dung |
 | --- | --- |
@@ -37,7 +37,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Lượt R02 biên dịch cục bộ bằng MiKTeX XeLaTeX/BibTeX tại thư mục build ngoài repo; chưa chạy latexmk vì máy thiếu Perl.
+Hoặc dùng `latexmk -xelatex main.tex`. Phông TeX Gyre Termes/Heros và Latin Modern Mono có trong TeX Live; hình kỹ thuật dùng TikZ và PDF vector. Không cần Python, API key, mạng, corpus hoặc trọng số để biên dịch. `.latexmkrc` chọn XeLaTeX. Lượt R03 biên dịch cục bộ bằng MiKTeX XeLaTeX/BibTeX tại thư mục build ngoài repo; chưa chạy latexmk vì máy thiếu Perl.
 
 ## Overleaf
 
