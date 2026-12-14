@@ -1,3 +1,14 @@
+# Kiểm tra hiện hành — R02
+
+- R01 và R01-FIX đã được reviewer APPROVED để chuyển R02; reviewer xác minh source/evidence và checksum, còn visual QA độc lập bảo lưu tới R06. R02 bổ sung 12 hàng truy hồi và đầu cuối trên baseline, 3 hàng ứng viên dựng lại, 4 CI, tách tuyến OOD 21+6, Demo theo ba nhãn và các ca lỗi bổ sung. Không sửa dữ liệu raw hoặc repository hệ thống.
+- `python scripts/make_tables.py`, `python scripts/audit_final_numbers.py`, `python scripts/draw_results.py` đều exit 0. Audit tính từ 25 báo cáo baseline và 3 báo cáo ứng viên, kiểm đủ 8 bảng, CI, OOD split và ca lỗi. BM25/Demo citation F1 là 0,848; candidate/robustness MRR là 0,856 và F1 là 0,481; LLM/robustness F1 là 0,731.
+- `python scripts/package_verify.py --out <BUILD_DIR>` exit 0; XeLaTeX/BibTeX từ nguồn và ZIP đều exit 0. PDF 40 trang, 36 trang nội dung chính, 4 chương, 6 hình, 16 bảng; số trang in liên tục. Text PDF nguồn và ZIP giống nhau. Mỗi log có 2 underfull; không có overfull, missing glyph, undefined citation/reference, lỗi LaTeX hoặc cảnh báo BibTeX.
+- `pdfinfo report.pdf` exit 0. `pdftoppm -r 150 -png report.pdf <BUILD_DIR>/page` exit 0; đã xem contact sheet 40 trang, xem riêng toàn bộ các trang PDF 28–37 có bảng/hình/văn bản R02 và 10 trang nghi lỗi 6, 8, 9, 11, 14, 15, 22, 26, 31, 38. Không thấy bảng/hình/công thức bị cắt; bảng ca lỗi đứng trước phần q25.
+- PDF SHA256 `e2cf11a2737d32fbb66977eb1dc4f0355f4ac843328fce467831a373f79543ab`; ZIP SHA256 `00febcd0811a1fad384640d7196142691db2f50a1645166c923ac465ba1367c8`.
+- Chưa kiểm tra trực tiếp trên Overleaf. Trạng thái: PUSHED_PENDING_REVIEW, chờ reviewer nghiệm thu độc lập; chưa chạy R03.
+
+## Hồ sơ QA R01 và R01-FIX (lịch sử, giữ nguyên)
+
 # Kiểm tra hiện hành — R01 và R01-FIX
 
 - R01 chỉnh giao thức đánh giá, định nghĩa Hit@10/Full Recall, cách đọc joint strict và hành vi; R01-FIX làm rõ hai trường joint và đồng bộ hồ sơ QA.
